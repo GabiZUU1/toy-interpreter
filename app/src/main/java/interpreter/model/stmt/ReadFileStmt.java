@@ -9,11 +9,12 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt
 {
     @Override
-    public PrgState execute(PrgState state) throws MyException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         if(!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue fileName))
         {
@@ -59,7 +60,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt
             throw new StatementException("readFile: cannot read " + fileName + ": " + e.getMessage());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

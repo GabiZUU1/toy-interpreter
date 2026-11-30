@@ -6,10 +6,12 @@ import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.BoolValue;
 
+import java.util.Optional;
+
 public record WhileStmt(IExp cond, IStmt body) implements IStmt
 {
     @Override
-    public PrgState execute(PrgState state) throws MyException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         if(!(cond.eval(state.getSymTable(), state.getHeap()) instanceof BoolValue(boolean result)))
         {
@@ -22,7 +24,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt
             state.getExeStack().push(body);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

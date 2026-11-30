@@ -4,6 +4,7 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
+import interpreter.model.type.IntType;
 import interpreter.view.Examples;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,13 +17,14 @@ public class NopStmtTest
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(Examples.ex1());
+        state = PrgState.of(new VarDeclStmt("a", new IntType()));
     }
 
     @Test
     void executeCorrect()
     {
-        assertEquals(state, new NopStmt().execute(state));
+        var e = new NopStmt().execute(this.state);
+        assertFalse(this.state.getSymTable().isDefined("a"));
     }
 
     @Test

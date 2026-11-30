@@ -6,6 +6,8 @@ import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
+import java.util.Optional;
+
 import static interpreter.controller.GarbageCollector.*;
 import static java.lang.IO.println;
 
@@ -20,7 +22,7 @@ public class Controller
         this.displayFlag = displayFlag;
     }
 
-    public PrgState oneStep(PrgState state) throws MyException
+    public Optional<PrgState> oneStep(PrgState state) throws MyException
     {
         var stack = state.getExeStack();
         if(stack.isEmpty())
@@ -41,9 +43,6 @@ public class Controller
         {
             oneStep(prg);
             this.repo.logPrgStateExec();
-//            prg.getHeap().setContent(unsafeGarbageCollector(
-//                    getAddrFromSymTable(prg.getSymTable().toMap().values()),
-//                    prg.getHeap().getContent()));
             prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()));
