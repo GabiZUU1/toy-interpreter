@@ -2,12 +2,15 @@ package interpreter.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import interpreter.controller.Controller;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.stmt.NopStmt;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
+import interpreter.repository.Repository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -99,9 +102,34 @@ public class PrgStateTest
     }
 
     @Test
+    void isNotCompletedCorrect() throws MyException
+    {
+        assertTrue(this.state.isNotCompleted());
+        this.state.getExeStack().pop();
+        assertFalse(this.state.isNotCompleted());
+    }
+
+    @Test
+    void idsAreDistinct()
+    {
+        PrgState sts = PrgState.of(new NopStmt());
+        assertNotEquals(this.state.getId(), sts.getId());
+    }
+
+    @Test
+    void oneStepOnEmptyStackThrows() throws MyException
+    {
+        this.state.getExeStack().pop();
+
+        var ex = assertThrows(StatementException.class, () -> this.state.oneStep());
+
+        assertEquals("program state stack is empty", ex.getMessage());
+    }
+
+    @Test
     void toStringCorrect()
     {
-        String c = "[nop] | {} | []";
+        String c = this.state.getId() + " | " + this.state.getExeStack() + " | " + this.state.getSymTable() + " | " + this.state.getOut();
         assertEquals(c, this.state.toString());
     }
 }

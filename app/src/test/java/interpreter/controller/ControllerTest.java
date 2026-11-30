@@ -60,18 +60,6 @@ public class ControllerTest
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws MyException
-    {
-        PrgState state = PrgState.of(new NopStmt());
-        Controller controller = new Controller(new Repository(state, "testLog.txt"), false);
-        state.getExeStack().pop();
-
-        var ex = assertThrows(StatementException.class, () -> controller.oneStep(state));
-
-        assertEquals("program state stack is empty", ex.getMessage());
-    }
-
-    @Test
     void fileExampleReadsBothNumbersAndClosesTheFile() throws Exception {
         Path in = dir.resolve("test.in");
         Files.writeString(in, "15\n50\n");

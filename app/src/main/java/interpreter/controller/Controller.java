@@ -22,18 +22,6 @@ public class Controller
         this.displayFlag = displayFlag;
     }
 
-    public Optional<PrgState> oneStep(PrgState state) throws MyException
-    {
-        var stack = state.getExeStack();
-        if(stack.isEmpty())
-        {
-            throw new StatementException("program state stack is empty");
-        }
-
-        IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
-    }
-
     public void allStep() throws MyException
     {
         PrgState prg = this.repo.getCrtPrg();
@@ -41,7 +29,7 @@ public class Controller
         display(prg);
         while(!prg.getExeStack().isEmpty())
         {
-            oneStep(prg);
+            prg.oneStep();
             this.repo.logPrgStateExec();
             prg.getHeap().setContent(safeGarbageCollector(
                     getAddrFromSymTable(prg.getSymTable().toMap().values()),
