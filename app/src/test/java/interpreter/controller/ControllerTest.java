@@ -16,6 +16,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -75,5 +76,30 @@ public class ControllerTest
         int a = log.indexOf("ExeStack:"), b = log.indexOf("SymTable:"),
                 c = log.indexOf("Out:"), d = log.indexOf("FileTable:");
         assertTrue(0 <= a && a < b && b < c && c < d);
+    }
+
+    @Test
+    void removeCompletedPrgKeepsOnlyRunning() throws MyException
+    {
+        PrgState running = PrgState.of(new NopStmt());
+        PrgState completed = PrgState.of(new NopStmt());
+        completed.getExeStack().pop();
+        Controller controller = new Controller(new Repository(running, this.dir.resolve("log.txt").toString()), false);
+
+        List<PrgState> result = controller.removeCompletedPrg(List.of(running, completed));
+
+        assertEquals(1, result.size());
+        assertSame(running, result.getFirst());
+    }
+
+    @Test
+    void ex11GivesExpectedResult() throws MyException, InterruptedException
+    {
+        PrgState st = PrgState.of(Examples.ex11());
+        new Controller(new Repository(st, this.dir.resolve("log.txt").toString()), false).allStep();
+
+        assertEquals("{a=(1, int), v=32}", st.getSymTable().toString());
+        assertEquals("{1=30}", st.getHeap().toString());
+        assertEquals("[30, 30, 32, 32]", st.getOut().toList().stream().map(v -> ((IntValue) v).val()).sorted().toList().toString());
     }
 }

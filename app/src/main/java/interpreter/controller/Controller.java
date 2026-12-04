@@ -38,7 +38,11 @@ public class Controller
 
     public void oneStepForAllPrg(List<PrgState> prgList) throws MyException, InterruptedException
     {
-        for(PrgState p : prgList) this.repo.logPrgStateExec(p);
+        for(PrgState p : prgList)
+        {
+            this.display(p);
+            this.repo.logPrgStateExec(p);
+        }
 
         List<Callable<Optional<PrgState>>> callList = prgList.stream()
                 .map(p -> (Callable<Optional<PrgState>>) p::oneStep)
@@ -60,7 +64,10 @@ public class Controller
 
         prgList.addAll(newPrgList);
 
-        for(PrgState p : prgList) this.repo.logPrgStateExec(p);
+        for(PrgState p : prgList)
+        {
+            this.repo.logPrgStateExec(p);
+        }
         this.repo.setPrgList(prgList);
     }
 
@@ -83,7 +90,7 @@ public class Controller
         }
     }
 
-    private void collectGarbage(List<PrgState> prgList)
+    public void collectGarbage(List<PrgState> prgList)
     {
         Set<Integer> roots = getAddrFromSymTable(prgList.stream()
                 .flatMap(p -> p.getSymTable().toMap().values().stream())
