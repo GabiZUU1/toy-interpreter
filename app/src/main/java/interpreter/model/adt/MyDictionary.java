@@ -63,6 +63,14 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     }
 
     @Override
+    public IDictionary<K, V> copy()
+    {
+        MyDictionary<K, V> dict = new MyDictionary<>();
+        dict.map.putAll(this.map);
+        return dict;
+    }
+
+    @Override
     public String toString()
     {
         return this.map.toString();
