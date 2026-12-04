@@ -13,7 +13,7 @@ import java.util.List;
 
 public class Repository implements IRepository
 {
-    private final List<PrgState> states = new ArrayList<>();
+    private List<PrgState> states = new ArrayList<>();
     private final String logFilePath;
 
     public Repository(PrgState state, String logFilePath)
@@ -23,17 +23,23 @@ public class Repository implements IRepository
     }
 
     @Override
-    public PrgState getCrtPrg()
+    public List<PrgState> getPrgList()
     {
-        return this.states.getFirst();
+        return this.states;
     }
 
     @Override
-    public void logPrgStateExec() throws MyException
+    public void setPrgList(List<PrgState> prgList)
+    {
+        this.states = prgList;
+    }
+
+    @Override
+    public void logPrgStateExec(PrgState state) throws MyException
     {
         try (var logFile = new PrintWriter(new BufferedWriter(new FileWriter(this.logFilePath, true))))
         {
-            logFile.println(getCrtPrg().toLogString());
+            logFile.println(state.toLogString());
         }
         catch (IOException e)
         {
