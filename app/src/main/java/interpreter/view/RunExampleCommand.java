@@ -32,5 +32,9 @@ public class RunExampleCommand extends Command
         {
             System.out.println("Error: " + e.getMessage());
         }
+        catch (InterruptedException e)
+        {
+            throw new RuntimeException(e);
+        }
     }
 }

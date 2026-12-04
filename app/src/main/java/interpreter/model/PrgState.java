@@ -131,8 +131,7 @@ public class PrgState
     {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("Id:\n");
-        sb.append(this.id).append("\n");
+        sb.append("Id: ").append(this.id).append("\n");
 
         sb.append("ExeStack:\n");
         this.exeStack.toList().forEach(s -> sb.append(s).append("\n"));
