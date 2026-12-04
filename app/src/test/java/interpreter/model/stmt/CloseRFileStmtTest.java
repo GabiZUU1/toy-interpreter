@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 public class CloseRFileStmtTest
 {
@@ -76,7 +77,8 @@ public class CloseRFileStmtTest
     {
         new OpenRFileStmt(this.file).execute(this.state);
 
-        new CloseRFileStmt(this.file).execute(this.state);
+        var res = new CloseRFileStmt(this.file).execute(this.state);
+        assertEquals(Optional.empty(), res);
         assertTrue(this.state.getFileTable().toMap().isEmpty());
     }
 

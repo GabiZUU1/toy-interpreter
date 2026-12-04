@@ -1,16 +1,16 @@
 package interpreter.model.stmt;
 
 import interpreter.model.PrgState;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.view.Examples;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CompStmtTest
 {
@@ -19,22 +19,21 @@ public class CompStmtTest
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(Examples.ex1());
+        this.state = PrgState.of(new NopStmt());
     }
 
     @Test
     void executeCorrect()
     {
-        var x = new CompStmt(new VarDeclStmt("a", new IntType()), new AssignStmt("a", new ValueExp(new IntValue(12))));
+        var res = new CompStmt(new VarDeclStmt("a", new IntType()), new AssignStmt("a", new ValueExp(new IntValue(12)))).execute(this.state);
 
-        x.execute(state);
-
-        Assertions.assertFalse(state.getExeStack().isEmpty());
+        assertFalse(this.state.getExeStack().isEmpty());
+        assertEquals(Optional.empty(), res);
     }
 
     @Test
     void toStringCorrect()
     {
-        Assertions.assertEquals("(int a; a = 10)", new CompStmt(new VarDeclStmt("a", new IntType()), new AssignStmt("a", new ValueExp(new IntValue(10)))).toString());
+        assertEquals("(int a; a = 10)", new CompStmt(new VarDeclStmt("a", new IntType()), new AssignStmt("a", new ValueExp(new IntValue(10)))).toString());
     }
 }

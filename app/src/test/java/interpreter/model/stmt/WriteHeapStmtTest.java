@@ -14,6 +14,8 @@ import interpreter.view.Examples;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class WriteHeapStmtTest
 {
     private PrgState state;
@@ -31,7 +33,8 @@ public class WriteHeapStmtTest
     @Test
     void executeCorrect() throws MyException
     {
-        new WriteHeapStmt("c", new ValueExp(new IntValue(99))).execute(this.state);
+        var res = new WriteHeapStmt("c", new ValueExp(new IntValue(99))).execute(this.state);
+        assertEquals(Optional.empty(), res);
         assertEquals(new IntValue(99), this.state.getHeap().get(1));
     }
 

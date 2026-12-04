@@ -15,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class VarDeclStmtTest
 {
     private PrgState state;
@@ -22,24 +24,25 @@ public class VarDeclStmtTest
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(Examples.ex1());
+        this.state = PrgState.of(Examples.ex1());
 
-        state.getSymTable().put("a", new IntValue(10));
+        this.state.getSymTable().put("a", new IntValue(10));
     }
 
     @Test
     void executeThrows()
     {
-        var e = assertThrows(StatementException.class, () -> new VarDeclStmt("a", new IntType()).execute(state));
+        var e = assertThrows(StatementException.class, () -> new VarDeclStmt("a", new IntType()).execute(this.state));
         assertEquals("variable a is already declared", e.getMessage());
     }
 
     @Test
     void executeCorrect() throws MyException
     {
-        new VarDeclStmt("abc", new BoolType()).execute(state);
+        var res = new VarDeclStmt("abc", new BoolType()).execute(this.state);
 
-        assertEquals(new BoolValue(false), state.getSymTable().lookup("abc"));
+        assertEquals(Optional.empty(), res);
+        assertEquals(new BoolValue(false), this.state.getSymTable().lookup("abc"));
     }
 
     @Test

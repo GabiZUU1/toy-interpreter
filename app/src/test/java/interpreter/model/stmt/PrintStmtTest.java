@@ -12,6 +12,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class PrintStmtTest
 {
     private PrgState state;
@@ -19,15 +21,16 @@ public class PrintStmtTest
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(Examples.ex1());
+        this.state = PrgState.of(Examples.ex1());
     }
 
     @Test
     void executeCorrect() throws MyException
     {
-        new PrintStmt(new ValueExp(new IntValue(10))).execute(state);
+        var res = new PrintStmt(new ValueExp(new IntValue(10))).execute(this.state);
 
-        assertEquals(1, state.getOut().size());
+        assertEquals(Optional.empty(), res);
+        assertEquals(1, this.state.getOut().size());
     }
 
     @Test

@@ -14,40 +14,43 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class IfStmtTest
 {   private PrgState state;
 
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(Examples.ex1());
+        this.state = PrgState.of(new NopStmt());
     }
 
     @Test
     void executeThrows()
     {
-        var e = assertThrows(StatementException.class, () -> new IfStmt(new ValueExp(new IntValue(-12)), new NopStmt(), new NopStmt()).execute(state));
+        var e = assertThrows(StatementException.class, () -> new IfStmt(new ValueExp(new IntValue(-12)), new NopStmt(), new NopStmt()).execute(this.state));
         assertEquals("condition of the if statement is not a boolean", e.getMessage());
     }
 
     @Test
     void executeCorrect() throws MyException
     {
-        state.getSymTable().put("a", new IntValue(0));
+        this.state.getSymTable().put("a", new IntValue(0));
 
         IStmt st = new IfStmt(new ValueExp(new BoolValue(true)),
                               new AssignStmt("a", new ValueExp(new IntValue(1))),
                               new AssignStmt("a", new ValueExp(new IntValue(-1))));
-        st.execute(state);
+        st.execute(this.state);
         assertEquals(new AssignStmt("a", new ValueExp(new IntValue(1))),
-                state.getExeStack().pop());
+                this.state.getExeStack().pop());
 
         IStmt st2 = new IfStmt(new ValueExp(new BoolValue(false)),
                               new AssignStmt("a", new ValueExp(new IntValue(1))),
                               new AssignStmt("a", new ValueExp(new IntValue(-1))));
-        st2.execute(state);
+        var res = st2.execute(this.state);
         assertEquals(new AssignStmt("a", new ValueExp(new IntValue(-1))),
-                state.getExeStack().pop());
+                this.state.getExeStack().pop());
+        assertEquals(Optional.empty(), res);
     }
 
     @Test

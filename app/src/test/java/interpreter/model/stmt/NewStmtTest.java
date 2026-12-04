@@ -14,6 +14,8 @@ import interpreter.view.Examples;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class NewStmtTest
 {
     private PrgState state;
@@ -21,15 +23,16 @@ public class NewStmtTest
     @BeforeEach
     void setUp()
     {
-        this.state = PrgState.of(Examples.ex1());
+        this.state = PrgState.of(new NopStmt());
     }
 
     @Test
     void executeCorrect() throws MyException
     {
         new VarDeclStmt("a", new RefType(new IntType())).execute(this.state);
-        new NewStmt("a", new ValueExp(new IntValue(10))).execute(this.state);
+        var res = new NewStmt("a", new ValueExp(new IntValue(10))).execute(this.state);
 
+        assertEquals(Optional.empty(), res);
         assertEquals(new IntValue(10), this.state.getHeap().get(1));
     }
 

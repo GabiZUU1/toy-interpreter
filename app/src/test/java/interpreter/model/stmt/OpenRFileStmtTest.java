@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 public class OpenRFileStmtTest
 {
@@ -66,8 +67,9 @@ public class OpenRFileStmtTest
     @Test
     void addFileToFileTable() throws MyException
     {
-        new OpenRFileStmt(this.file).execute(this.state);
+        var res = new OpenRFileStmt(this.file).execute(this.state);
 
+        assertEquals(Optional.empty(), res);
         assertTrue(this.state.getFileTable().isDefined(new StringValue(this.file.toString())));
     }
 

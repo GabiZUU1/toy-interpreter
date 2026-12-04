@@ -15,6 +15,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 public class ReadFileStmtTest
 {
@@ -108,7 +109,8 @@ public class ReadFileStmtTest
         new ReadFileStmt(this.goodFile, "b").execute(this.state);
         assertEquals(new IntValue(67), this.state.getSymTable().lookup("b"));
 
-        new ReadFileStmt(this.goodFile, "b").execute(this.state);
+        var res = new ReadFileStmt(this.goodFile, "b").execute(this.state);
+        assertEquals(Optional.empty(), res);
         assertEquals(new IntValue(0), this.state.getSymTable().lookup("b"));
     }
 

@@ -24,7 +24,7 @@ public class ControllerTest
     @TempDir
     private Path dir;
 
-    private PrgState run(IStmt program) throws MyException
+    private PrgState run(IStmt program) throws MyException, InterruptedException
     {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, this.dir.resolve("log.txt").toString());
@@ -33,7 +33,7 @@ public class ControllerTest
     }
 
     @Test
-    void example1Prints2() throws MyException
+    void example1Prints2() throws MyException, InterruptedException
     {
         PrgState st = run(Examples.ex1());
 
@@ -42,7 +42,7 @@ public class ControllerTest
     }
 
     @Test
-    void example2Prints18() throws MyException
+    void example2Prints18() throws MyException, InterruptedException
     {
         PrgState st = run(Examples.ex2());
 
@@ -51,7 +51,7 @@ public class ControllerTest
     }
 
     @Test
-    void example3Prints2() throws MyException
+    void example3Prints2() throws MyException, InterruptedException
     {
         PrgState st = run(Examples.ex3());
 

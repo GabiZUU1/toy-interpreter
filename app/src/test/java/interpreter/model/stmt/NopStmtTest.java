@@ -10,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class NopStmtTest
 {
     private PrgState state;
@@ -17,13 +19,14 @@ public class NopStmtTest
     @BeforeEach
     void setUp()
     {
-        state = PrgState.of(new VarDeclStmt("a", new IntType()));
+        this.state = PrgState.of(new NopStmt());
     }
 
     @Test
     void executeCorrect()
     {
-        var e = new NopStmt().execute(this.state);
+        var res = new NopStmt().execute(this.state);
+        assertEquals(Optional.empty(), res);
         assertFalse(this.state.getSymTable().isDefined("a"));
     }
 

@@ -15,6 +15,8 @@ import interpreter.view.Examples;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 public class WhileStmtTest
 {
     private PrgState state;
@@ -46,8 +48,9 @@ public class WhileStmtTest
     {
         IStmt st = new WhileStmt(new RelationalExp(RelOp.EQ, new VarExp("v"), new ValueExp(new IntValue(-1))),
                                  new AssignStmt("v", new ValueExp(new IntValue(10))));
-        st.execute(this.state);
+        var res = st.execute(this.state);
 
+        assertEquals(Optional.empty(), res);
         assertEquals(new AssignStmt("v", new ValueExp(new IntValue(10))), this.state.getExeStack().pop());
     }
 
