@@ -10,6 +10,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 public class MyDictionaryTest
 {
@@ -78,6 +80,17 @@ public class MyDictionaryTest
     {
         this.dict.remove("nr");
         assertFalse(this.dict.isDefined("nr"));
+    }
+
+    @Test
+    void concurrentAllocationsGetDistinctAddresses()
+    {
+        IDictionary<Integer, Integer> dict = new MyDictionary<>();
+        try (var executor = Executors.newFixedThreadPool(8))
+        {
+            IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> dict.put(i, i + 1)));
+        } // waits for all the tasks
+        assertEquals(10_000, dict.toMap().size()); // no allocation is lost
     }
 
     @Test

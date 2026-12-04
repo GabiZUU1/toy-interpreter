@@ -10,6 +10,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 public class MyListTest
 {
@@ -68,6 +70,17 @@ public class MyListTest
     {
         assertInstanceOf(List.class, this.lis.toList());
         assertEquals(List.of(num(10), bool(false), num(30)), this.lis.toList());
+    }
+
+    @Test
+    void concurrentAllocationsGetDistinctAddresses()
+    {
+        IList<Integer> list = new MyList<>();
+        try (var executor = Executors.newFixedThreadPool(8))
+        {
+            IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> list.add(i)));
+        } // waits for all the tasks
+        assertEquals(10_000, list.size()); // no allocation is lost
     }
 
     @Test

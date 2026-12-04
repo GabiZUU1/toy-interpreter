@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -81,6 +83,17 @@ public class MyHeapTest
         m.put(1, new IntValue(67));
         this.heap.setContent(m);
         assertEquals(new IntValue(67), this.heap.get(1));
+    }
+
+    @Test
+    void concurrentAllocationsGetDistinctAddresses()
+    {
+        IHeap heap = new MyHeap();
+        try (var executor = Executors.newFixedThreadPool(8))
+        {
+            IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> heap.allocate(new IntValue(i))));
+        } // waits for all the tasks
+        assertEquals(10_000, heap.getContent().size()); // no allocation is lost
     }
 
     @Test
