@@ -11,13 +11,13 @@ public class MyList<T> implements IList<T>
     private final ArrayList<T> list = new ArrayList<T>();
 
     @Override
-    public void add(T item)
+    public synchronized void add(T item)
     {
         this.list.add(item);
     }
 
     @Override
-    public T get(int index) throws MyException
+    public synchronized T get(int index) throws MyException
     {
         if(index < 0 || index >= this.list.size())
         {
@@ -28,19 +28,19 @@ public class MyList<T> implements IList<T>
     }
 
     @Override
-    public int size()
+    public synchronized int size()
     {
         return this.list.size();
     }
 
     @Override
-    public List<T> toList()
+    public synchronized List<T> toList()
     {
         return new ArrayList<>(this.list);
     }
 
     @Override
-    public String toString()
+    public synchronized String toString()
     {
         return this.list.toString();
     }

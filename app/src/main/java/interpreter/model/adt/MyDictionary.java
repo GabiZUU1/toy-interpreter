@@ -12,13 +12,13 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     private final HashMap<K, V> map = new HashMap<K, V>();
 
     @Override
-    public boolean isDefined(K key)
+    public synchronized boolean isDefined(K key)
     {
         return this.map.containsKey(key);
     }
 
     @Override
-    public V lookup(K key) throws MyException
+    public synchronized V lookup(K key) throws MyException
     {
         if(!this.isDefined(key))
         {
@@ -29,13 +29,13 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     }
 
     @Override
-    public void put(K key, V value)
+    public synchronized void put(K key, V value)
     {
         this.map.put(key, value);
     }
 
     @Override
-    public void update(K key, V newValue) throws MyException
+    public synchronized void update(K key, V newValue) throws MyException
     {
         if(!this.map.containsKey(key))
         {
@@ -46,7 +46,7 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     }
 
     @Override
-    public void remove(K key) throws MyException
+    public synchronized void remove(K key) throws MyException
     {
         if(!this.map.containsKey(key))
         {
@@ -57,13 +57,13 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     }
 
     @Override
-    public Map<K, V> toMap()
+    public synchronized Map<K, V> toMap()
     {
         return Map.copyOf(this.map);
     }
 
     @Override
-    public IDictionary<K, V> copy()
+    public synchronized IDictionary<K, V> copy()
     {
         MyDictionary<K, V> dict = new MyDictionary<>();
         dict.map.putAll(this.map);
@@ -71,7 +71,7 @@ public class MyDictionary<K, V> implements IDictionary<K, V>
     }
 
     @Override
-    public String toString()
+    public synchronized String toString()
     {
         return this.map.toString();
     }
