@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,6 +45,15 @@ public class ForkStmtTest
 
         assertEquals(new IntValue(32), child.getSymTable().lookup("v"));
         assertEquals(new IntValue(0), parent.getSymTable().lookup("v"));
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        new ForkStmt(new VarDeclStmt("a", new IntType())).typecheck(dict);
+
+        assertFalse(dict.isDefined("a"));
     }
 
     @Test

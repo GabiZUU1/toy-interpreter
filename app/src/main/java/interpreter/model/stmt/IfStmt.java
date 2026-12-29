@@ -40,7 +40,7 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt
         IType typeCond = cond.typecheck(typeEnv);
         if(!typeCond.equals(new BoolType()))
         {
-            throw new TypeCheckException("the condition of " + this + " is not a boolean");
+            throw new TypeCheckException("the condition of " + this + " is not a bool");
         }
 
         thenS.typecheck(typeEnv.copy());
