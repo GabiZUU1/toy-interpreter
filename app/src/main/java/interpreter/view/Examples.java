@@ -10,8 +10,13 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 
+import java.util.List;
+
 public class Examples
 {
+    public static List<IStmt> programs = List.of(Examples.ex1(), Examples.ex2(), Examples.ex3(), Examples.ex4("test.in"), Examples.ex5(),
+            Examples.ex6(), Examples.ex7(), Examples.ex8(), Examples.ex9(), Examples.ex10(), Examples.ex11());
+
     // Ex1: int v; v = 2; print(v)
     public static IStmt ex1()
     {
