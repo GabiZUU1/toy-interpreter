@@ -2,11 +2,14 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
@@ -43,6 +46,27 @@ public class VarDeclStmtTest
 
         assertEquals(Optional.empty(), res);
         assertEquals(new BoolValue(false), this.state.getSymTable().lookup("abc"));
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        new VarDeclStmt("a", new IntType()).typecheck(dict);
+
+        assertTrue(dict.isDefined("a"));
+
+        var ex = assertThrows(TypeCheckException.class, () -> new VarDeclStmt("a", new BoolType()).typecheck(dict));
+        assertEquals("variable a is already declared", ex.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        new VarDeclStmt("a", new IntType()).typecheck(dict);
+
+        assertTrue(dict.isDefined("a"));
     }
 
     @Test

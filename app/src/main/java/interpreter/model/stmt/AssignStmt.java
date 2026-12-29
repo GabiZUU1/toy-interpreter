@@ -38,12 +38,14 @@ public record AssignStmt(String id, IExp exp) implements IStmt
         {
             throw new TypeCheckException("variable " + id + " is not declared");
         }
+
         IType typeVar = typeEnv.lookup(id);
         IType typeExp = exp.typecheck(typeEnv);
         if(!typeVar.equals(typeExp))
         {
             throw new TypeCheckException("assignment " + this + ": the variable has type " + typeVar + ", the expression has type " + typeExp);
         }
+
         return typeEnv;
     }
 
