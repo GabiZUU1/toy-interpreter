@@ -4,11 +4,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
 import interpreter.model.stmt.NewStmt;
 import interpreter.model.stmt.VarDeclStmt;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -48,6 +52,25 @@ public class ReadHeapExpTest
     {
         var e = assertThrows(ExpressionException.class, () -> new ReadHeapExp(new VarExp("c")).eval(this.state.getSymTable(), this.state.getHeap()));
         assertEquals("rH: address 0 is not in the heap", e.getMessage());
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("a", new IntType());
+
+        var ex = assertThrows(TypeCheckException.class, () -> new ReadHeapExp(new VarExp("a")).typecheck(dict));
+        assertEquals("rH: the argument of rH(a) is not a reference", ex.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("a", new RefType(new IntType()));
+
+        assertEquals(new IntType(), new ReadHeapExp(new VarExp("a")).typecheck(dict));
     }
 
     @Test

@@ -39,11 +39,11 @@ public record LogicExp(LogicOp op, IExp left, IExp right) implements IExp
 
         if(!t1.equals(new BoolType()))
         {
-            throw new TypeCheckException("first operand of " + this + " is not a boolean");
+            throw new TypeCheckException("first operand of " + this + " is not a bool");
         }
         if(!t2.equals(new BoolType()))
         {
-            throw new TypeCheckException("second operand of " + this + " is not a boolean");
+            throw new TypeCheckException("second operand of " + this + " is not a bool");
         }
         return new BoolType();
     }

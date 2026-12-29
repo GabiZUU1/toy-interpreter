@@ -45,11 +45,11 @@ public record RelationalExp(RelOp op, IExp left, IExp right) implements IExp
 
         if(!t1.equals(new IntType()))
         {
-            throw new TypeCheckException("first operand of " + this + " in not an integer");
+            throw new TypeCheckException("first operand of " + this + " is not an integer");
         }
         if(!t2.equals(new IntType()))
         {
-            throw new TypeCheckException("second operand of " + this + " in not an integer");
+            throw new TypeCheckException("second operand of " + this + " is not an integer");
         }
         return new BoolType();
     }

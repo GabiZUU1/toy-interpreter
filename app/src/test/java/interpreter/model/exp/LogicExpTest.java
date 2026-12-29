@@ -2,10 +2,13 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.BoolType;
+import interpreter.model.type.BoolTypeTest;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
@@ -57,6 +60,25 @@ public class LogicExpTest
         assertEquals(new BoolValue(true), e1.eval(this.symTable, this.heap));
         assertEquals(new BoolValue(false), e2.eval(this.symTable, this.heap));
         assertEquals(new BoolValue(true), e3.eval(this.symTable, this.heap));
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        IExp e1 = new LogicExp(LogicOp.AND, new ValueExp(new IntValue(2)), bool(true));
+        var ex1 = assertThrows(TypeCheckException.class, () -> e1.typecheck(new MyDictionary<>()));
+        assertEquals("first operand of (2 and true) is not a bool", ex1.getMessage());
+
+        IExp e2 = new LogicExp(LogicOp.AND, bool(true), new ValueExp(new IntValue(1)));
+        var ex2 = assertThrows(TypeCheckException.class, () -> e2.typecheck(new MyDictionary<>()));
+        assertEquals("second operand of (true and 1) is not a bool", ex2.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IExp e = new LogicExp(LogicOp.AND, bool(true), bool(true));
+        assertEquals(new BoolType(), e.typecheck(new MyDictionary<>()));
     }
 
     @Test

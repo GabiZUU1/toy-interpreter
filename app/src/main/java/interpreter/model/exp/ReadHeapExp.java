@@ -34,7 +34,7 @@ public record ReadHeapExp(IExp exp) implements IExp
         {
             return inner;
         }
-        throw new TypeCheckException("the argument of " + this + " is not a reference");
+        throw new TypeCheckException("rH: the argument of " + this + " is not a reference");
     }
 
     @Override

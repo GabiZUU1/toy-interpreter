@@ -18,6 +18,8 @@ public class Main
     public static void main(String[] args)
     {
         List<IStmt> programs = Examples.programs;
+        programs.add(Examples.ex12());
+        programs.add(Examples.ex13());
 
         TextMenu menu = new TextMenu();
         menu.addCommand(new ExitCommand("0", "Exit"));

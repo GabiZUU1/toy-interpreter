@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
@@ -11,6 +12,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import static org.junit.jupiter.api.Assertions.*;
+
+import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.Test;
 
 public class RelationalExpTest
@@ -80,6 +83,25 @@ public class RelationalExpTest
 
         IValue v6 = new RelationalExp(RelOp.GE, nr(4), nr(5)).eval(this.symTable, this.heap);
         assertEquals(new BoolValue(false), v6);
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        IExp e1 = new RelationalExp(RelOp.LT, new ValueExp(new StringValue("a")), nr(2));
+        var ex1 = assertThrows(TypeCheckException.class, () -> e1.typecheck(new MyDictionary<>()));
+        assertEquals("first operand of (a < 2) is not an integer", ex1.getMessage());
+
+        IExp e2 = new RelationalExp(RelOp.LT, nr(2), new ValueExp(new StringValue("a")));
+        var ex2 = assertThrows(TypeCheckException.class, () -> e2.typecheck(new MyDictionary<>()));
+        assertEquals("second operand of (2 < a) is not an integer", ex2.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IExp e = new RelationalExp(RelOp.LT, nr(1), nr(2));
+        assertEquals(new BoolType(), e.typecheck(new MyDictionary<>()));
     }
 
     @Test

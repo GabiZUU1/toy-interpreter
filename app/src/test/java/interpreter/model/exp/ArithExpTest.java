@@ -2,10 +2,12 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
@@ -57,6 +59,25 @@ public class ArithExpTest
         IExp e = new ArithExp(ArithOp.DIV, num(1), num(0));
         var ex = assertThrows(ExpressionException.class, () -> e.eval(this.symTable, this.heap));
         assertEquals("division by zero", ex.getMessage());
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        IExp exp1 = new ArithExp(ArithOp.ADD, new ValueExp(new BoolValue(true)), num(2));
+        var ex1 = assertThrows(TypeCheckException.class, () -> exp1.typecheck(new MyDictionary<>()));
+        assertEquals("first operand of (true + 2) is not an integer", ex1.getMessage());
+
+        IExp exp2 = new ArithExp(ArithOp.ADD, num(2), new ValueExp(new BoolValue(false)));
+        var ex2 = assertThrows(TypeCheckException.class, () -> exp2.typecheck(new MyDictionary<>()));
+        assertEquals("second operand of (2 + false) is not an integer", ex2.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IExp exp = new ArithExp(ArithOp.ADD, num(1), num(2));
+        assertEquals(new IntType(), exp.typecheck(new MyDictionary<>()));
     }
 
     @Test
