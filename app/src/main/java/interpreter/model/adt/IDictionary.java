@@ -1,6 +1,7 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.MyException;
+import interpreter.model.type.IType;
 
 import java.util.Map;
 
@@ -13,4 +14,6 @@ public interface IDictionary<K, V>
     void remove(K key) throws MyException;
     Map<K, V> toMap();
     IDictionary<K, V> copy();
+
+    IDictionary<K, V> ci();
 }
