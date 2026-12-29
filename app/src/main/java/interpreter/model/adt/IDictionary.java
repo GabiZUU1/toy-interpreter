@@ -14,6 +14,4 @@ public interface IDictionary<K, V>
     void remove(K key) throws MyException;
     Map<K, V> toMap();
     IDictionary<K, V> copy();
-
-    IDictionary<K, V> ci();
 }

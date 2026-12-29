@@ -7,6 +7,7 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.type.IType;
+import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -51,7 +52,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt
 
         IType typeVar = typeEnv.lookup(varName);
         IType typeExp = exp.typecheck(typeEnv);
-        if(!typeVar.equals(typeExp))
+        if(!typeVar.equals(new RefType(typeExp)))
         {
             throw new TypeCheckException("wH: the variable has type " + typeVar + ", the expression has type " + typeExp);
         }

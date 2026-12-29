@@ -14,8 +14,8 @@ import java.util.List;
 
 public class Examples
 {
-    public static List<IStmt> programs = List.of(Examples.ex1(), Examples.ex2(), Examples.ex3(), Examples.ex4("test.in"), Examples.ex5(),
-            Examples.ex6(), Examples.ex7(), Examples.ex8(), Examples.ex9(), Examples.ex10(), Examples.ex11());
+    public static List<IStmt> programs = List.of(ex1(), ex2(), ex3(), ex4("test.in"), ex5(), ex6(), ex7(), ex8(),
+            ex9(), ex10(), ex11(), ex12(), ex13());
 
     // Ex1: int v; v = 2; print(v)
     public static IStmt ex1()
@@ -156,6 +156,30 @@ public class Examples
                                                                                                           new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("a"))),
                                                                                                                        new CompStmt(new PrintStmt(new VarExp("v")),
                                                                                                                                     new PrintStmt(new ReadHeapExp(new VarExp("a"))))))))))));
+    }
+
+    // Ex12: int v; (if (v < 1) then print(v) else print(true + 1))
+    public static IStmt ex12()
+    {
+        return new CompStmt(new VarDeclStmt("v", new IntType()),
+                            new IfStmt(new RelationalExp(RelOp.LT,
+                                                         new VarExp("v"),
+                                                         new ValueExp(new IntValue(1))),
+                                       new PrintStmt(new VarExp("v")),
+                                       new PrintStmt(new ArithExp(ArithOp.ADD,
+                                                                  new ValueExp(new BoolValue(true)),
+                                                                  new ValueExp(new IntValue(1))))));
+    }
+
+    // Ex13: bool c; c = true; (if c then int x else int x); print(x)
+    public static IStmt ex13()
+    {
+        return new CompStmt(new VarDeclStmt("c", new BoolType()),
+                            new CompStmt(new AssignStmt("c", new ValueExp(new BoolValue(true))),
+                                         new CompStmt(new IfStmt(new VarExp("c"),
+                                                                 new VarDeclStmt("x", new IntType()),
+                                                                 new VarDeclStmt("x", new IntType())),
+                                                      new PrintStmt(new VarExp("x")))));
     }
 }
 
