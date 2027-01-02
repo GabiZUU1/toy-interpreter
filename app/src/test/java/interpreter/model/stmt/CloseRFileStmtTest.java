@@ -2,8 +2,12 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
+import interpreter.model.type.IType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import interpreter.view.Examples;
@@ -80,6 +84,20 @@ public class CloseRFileStmtTest
         var res = new CloseRFileStmt(this.file).execute(this.state);
         assertEquals(Optional.empty(), res);
         assertTrue(this.state.getFileTable().toMap().isEmpty());
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        var ex = assertThrows(TypeCheckException.class, () -> new CloseRFileStmt(new ValueExp(new IntValue(1))).typecheck(new MyDictionary<>()));
+        assertEquals("closeRFile: the expression 1 is not of type string", ex.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        assertEquals(dict.toMap(), new CloseRFileStmt(new ValueExp(new StringValue("a"))).typecheck(dict.copy()).toMap());
     }
 
     @Test

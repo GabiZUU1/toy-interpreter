@@ -2,9 +2,14 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.MyDictionary;
+import interpreter.model.exp.ReadHeapExp;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
@@ -112,6 +117,29 @@ public class ReadFileStmtTest
         var res = new ReadFileStmt(this.goodFile, "b").execute(this.state);
         assertEquals(Optional.empty(), res);
         assertEquals(new IntValue(0), this.state.getSymTable().lookup("b"));
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        var ex1 = assertThrows(TypeCheckException.class, () -> new ReadFileStmt(new ValueExp(new IntValue(1)), "a").typecheck(new MyDictionary<>()));
+        assertEquals("readFile: the expression 1 is not of type string", ex1.getMessage());
+
+        var ex2 = assertThrows(TypeCheckException.class, () -> new ReadFileStmt(new ValueExp(new StringValue("a")), "a").typecheck(new MyDictionary<>()));
+        assertEquals("readFile: variable a is not defined", ex2.getMessage());
+
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("a", new BoolType());
+        var ex3 = assertThrows(TypeCheckException.class, () -> new ReadFileStmt(new ValueExp(new StringValue("a")), "a").typecheck(dict));
+        assertEquals("readFile: variable a is not of type int", ex3.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("b", new IntType());
+        assertEquals(dict.toMap(), new ReadFileStmt(new ValueExp(new StringValue("a")), "b").typecheck(dict.copy()).toMap());
     }
 
     @Test

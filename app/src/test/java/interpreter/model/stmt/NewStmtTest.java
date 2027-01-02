@@ -4,8 +4,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -57,6 +61,29 @@ public class NewStmtTest
         new VarDeclStmt("a", new RefType(new IntType())).execute(this.state);
         var e = assertThrows(StatementException.class, () -> new NewStmt("a", new ValueExp(new StringValue("asd"))).execute(this.state));
         assertEquals("new: asd has type string, expected int", e.getMessage());
+    }
+
+    @Test
+    void typecheckThrows() throws MyException
+    {
+        var ex1 = assertThrows(TypeCheckException.class, () -> new NewStmt("a", new ValueExp(new IntValue(10))).typecheck(new MyDictionary<>()));
+        assertEquals("new: variable a is not declared", ex1.getMessage());
+
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("a", new IntType());
+
+        var ex2 = assertThrows(TypeCheckException.class, () -> new NewStmt("a", new ValueExp(new IntValue(1))).typecheck(dict));
+        assertEquals("new: the variable has type int, the expression has type int", ex2.getMessage());
+    }
+
+    @Test
+    void typecheckCorrect() throws MyException
+    {
+        IDictionary<String, IType> dict = new MyDictionary<>();
+        dict.put("a", new RefType(new IntType()));
+        new NewStmt("a", new ValueExp(new IntValue(10))).typecheck(dict);
+
+        assertEquals(new RefType(new IntType()), dict.lookup("a"));
     }
 
     @Test

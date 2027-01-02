@@ -83,7 +83,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt
 
         if(!typeEnv.lookup(varName).equals(new IntType()))
         {
-            throw new TypeCheckException("readFile: variable " + varName + "is not of type int");
+            throw new TypeCheckException("readFile: variable " + varName + " is not of type int");
         }
 
         return typeEnv;
